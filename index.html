@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job & Internship Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Career Tracker</h1>
+    <p>Track your job and internship applications</p>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="card">
+        <h3>Total Applications</h3>
+        <p id="total">0</p>
+      </div>
+      <div class="card">
+        <h3>Selected</h3>
+        <p id="selected">0</p>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>Add Application</h2>
+      <form id="applicationForm">
+        <input id="company" placeholder="Company name" required>
+        <input id="role" placeholder="Job role" required>
+        <input id="date" type="date" required>
+        <select id="status">
+          <option>Applied</option>
+          <option>Selected</option>
+          <option>Rejected</option>
+        </select>
+        <button type="submit">Add Application</button>
+      </form>
+    </section>
+
+    <section class="form-card">
+      <h2>My Applications</h2>
+      <input id="search" placeholder="Search company or role">
+      <div id="applicationList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
