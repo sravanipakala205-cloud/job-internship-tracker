@@ -1,0 +1,96 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #24304a;
+}
+
+header {
+  background: #2457d6;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+main {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.stats {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card, .form-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.card {
+  flex: 1;
+  text-align: center;
+}
+
+.card p {
+  font-size: 28px;
+  color: #2457d6;
+  margin-top: 10px;
+}
+
+.form-card {
+  margin-bottom: 20px;
+}
+
+.form-card h2 {
+  margin-bottom: 15px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #ccd3e0;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+button {
+  background: #2457d6;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.application {
+  background: #f5f7ff;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.application button {
+  margin-top: 10px;
+  background: #d94343;
+}
+
+@media (max-width: 450px) {
+  .stats {
+    flex-direction: column;
+  }
+}
