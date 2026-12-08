@@ -10,6 +10,24 @@ let applications = JSON.parse(
 
 let editIndex = -1;
 
+function getDeadlineStatus(deadline) {
+  if (!deadline) return "No deadline";
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const dueDate = new Date(deadline + "T00:00:00");
+  const difference = Math.ceil(
+    (dueDate - today) / (1000 * 60 * 60 * 24)
+  );
+
+  if (difference < 0) return "Overdue";
+  if (difference === 0) return "Due Today";
+  if (difference <= 7) return "Due Soon";
+
+  return "Upcoming";
+}
+
 function displayApplications() {
   list.innerHTML = "";
 
@@ -32,7 +50,10 @@ function displayApplications() {
     const details = document.createElement("p");
     details.textContent =
       app.company + " - " + app.role +
-      " | " + app.date + " | " + app.status;
+      " | Applied: " + app.date +
+      " | Status: " + app.status +
+      " | Deadline: " + (app.deadline || "Not set") +
+      " | " + getDeadlineStatus(app.deadline);
 
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
@@ -42,6 +63,8 @@ function displayApplications() {
       document.getElementById("company").value = app.company;
       document.getElementById("role").value = app.role;
       document.getElementById("date").value = app.date;
+      document.getElementById("deadline").value =
+        app.deadline || "";
       document.getElementById("status").value = app.status;
 
       editIndex = index;
@@ -82,6 +105,7 @@ form.addEventListener("submit", function(event) {
     company: document.getElementById("company").value,
     role: document.getElementById("role").value,
     date: document.getElementById("date").value,
+    deadline: document.getElementById("deadline").value,
     status: document.getElementById("status").value
   };
 
