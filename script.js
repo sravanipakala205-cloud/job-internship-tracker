@@ -99,6 +99,7 @@ document.getElementById("overdue").textContent =
   applications.filter(app =>
     getDeadlineStatus(app.deadline) === "Overdue"
   ).length;
+}
 
 function saveApplications() {
   localStorage.setItem(
