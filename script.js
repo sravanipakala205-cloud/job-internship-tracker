@@ -84,11 +84,21 @@ function displayApplications() {
   });
 
   document.getElementById("total").textContent =
-    applications.length;
+  applications.length;
 
-  document.getElementById("selected").textContent =
-    applications.filter(app => app.status === "Selected").length;
-}
+document.getElementById("selected").textContent =
+  applications.filter(app => app.status === "Selected").length;
+
+document.getElementById("dueSoon").textContent =
+  applications.filter(app =>
+    getDeadlineStatus(app.deadline) === "Due Soon" ||
+    getDeadlineStatus(app.deadline) === "Due Today"
+  ).length;
+
+document.getElementById("overdue").textContent =
+  applications.filter(app =>
+    getDeadlineStatus(app.deadline) === "Overdue"
+  ).length;
 
 function saveApplications() {
   localStorage.setItem(
