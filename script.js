@@ -4,9 +4,20 @@ const list = document.getElementById("applicationList");
 const search = document.getElementById("search");
 const filterStatus = document.getElementById("filterStatus");
 
-let applications = JSON.parse(
-  localStorage.getItem("applications") || "[]"
-);
+// Load saved applications safely
+let applications = [];
+
+try {
+  applications = JSON.parse(
+    localStorage.getItem("applications") || "[]"
+  );
+
+  if (!Array.isArray(applications)) {
+    applications = [];
+  }
+} catch (error) {
+  console.error("Could not read saved applications:", error);
+}
 
 let editIndex = -1;
 
@@ -17,8 +28,8 @@ function getDeadlineStatus(deadline) {
   today.setHours(0, 0, 0, 0);
 
   const dueDate = new Date(deadline + "T00:00:00");
-  const difference = Math.ceil(
-    (dueDate - today) / (1000 * 60 * 60 * 24)
+  const difference = Math.round(
+    (dueDate - today) / 86400000
   );
 
   if (difference < 0) return "Overdue";
@@ -35,12 +46,16 @@ function displayApplications() {
   const filter = filterStatus.value;
 
   applications.forEach((app, index) => {
+    const company = String(app.company || "");
+    const role = String(app.role || "");
+    const status = app.status || "Applied";
+
     const matchesSearch =
-      app.company.toLowerCase().includes(query) ||
-      app.role.toLowerCase().includes(query);
+      company.toLowerCase().includes(query) ||
+      role.toLowerCase().includes(query);
 
     const matchesFilter =
-      filter === "All" || app.status === filter;
+      filter === "All" || status === filter;
 
     if (!matchesSearch || !matchesFilter) return;
 
@@ -49,9 +64,9 @@ function displayApplications() {
 
     const details = document.createElement("p");
     details.textContent =
-      app.company + " - " + app.role +
-      " | Applied: " + app.date +
-      " | Status: " + app.status +
+      company + " - " + role +
+      " | Applied: " + (app.date || "Not set") +
+      " | Status: " + status +
       " | Deadline: " + (app.deadline || "Not set") +
       " | " + getDeadlineStatus(app.deadline);
 
@@ -60,12 +75,12 @@ function displayApplications() {
     editButton.style.background = "#2457d6";
 
     editButton.onclick = () => {
-      document.getElementById("company").value = app.company;
-      document.getElementById("role").value = app.role;
-      document.getElementById("date").value = app.date;
+      document.getElementById("company").value = company;
+      document.getElementById("role").value = role;
+      document.getElementById("date").value = app.date || "";
       document.getElementById("deadline").value =
         app.deadline || "";
-      document.getElementById("status").value = app.status;
+      document.getElementById("status").value = status;
 
       editIndex = index;
       form.scrollIntoView({ behavior: "smooth" });
@@ -84,21 +99,22 @@ function displayApplications() {
   });
 
   document.getElementById("total").textContent =
-  applications.length;
+    applications.length;
 
-document.getElementById("selected").textContent =
-  applications.filter(app => app.status === "Selected").length;
+  document.getElementById("selected").textContent =
+    applications.filter(app => app.status === "Selected").length;
 
-document.getElementById("dueSoon").textContent =
-  applications.filter(app =>
-    getDeadlineStatus(app.deadline) === "Due Soon" ||
-    getDeadlineStatus(app.deadline) === "Due Today"
-  ).length;
+  document.getElementById("dueSoon").textContent =
+    applications.filter(app =>
+      ["Due Soon", "Due Today"].includes(
+        getDeadlineStatus(app.deadline)
+      )
+    ).length;
 
-document.getElementById("overdue").textContent =
-  applications.filter(app =>
-    getDeadlineStatus(app.deadline) === "Overdue"
-  ).length;
+  document.getElementById("overdue").textContent =
+    applications.filter(app =>
+      getDeadlineStatus(app.deadline) === "Overdue"
+    ).length;
 }
 
 function saveApplications() {
@@ -106,6 +122,7 @@ function saveApplications() {
     "applications",
     JSON.stringify(applications)
   );
+
   displayApplications();
 }
 
@@ -113,8 +130,8 @@ form.addEventListener("submit", function(event) {
   event.preventDefault();
 
   const application = {
-    company: document.getElementById("company").value,
-    role: document.getElementById("role").value,
+    company: document.getElementById("company").value.trim(),
+    role: document.getElementById("role").value.trim(),
     date: document.getElementById("date").value,
     deadline: document.getElementById("deadline").value,
     status: document.getElementById("status").value
