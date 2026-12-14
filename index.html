@@ -8,62 +8,110 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
     <h1>My Career Tracker</h1>
     <p>Track your job and internship applications</p>
   </header>
 
   <main>
-    
-<section class="stats">
-  <div class="card">
-    <h3>Total Applications</h3>
-    <p id="total">0</p>
-  </div>
 
-  <div class="card">
-    <h3>Selected</h3>
-    <p id="selected">0</p>
-  </div>
+    <!-- Dashboard Statistics -->
+    <section class="stats">
+      <div class="card">
+        <h3>Total Applications</h3>
+        <p id="total">0</p>
+      </div>
 
-  <div class="card">
-    <h3>Due Soon</h3>
-    <p id="dueSoon">0</p>
-  </div>
+      <div class="card">
+        <h3>Selected</h3>
+        <p id="selected">0</p>
+      </div>
 
-  <div class="card">
-    <h3>Overdue</h3>
-    <p id="overdue">0</p>
-  </div>
-</section>
+      <div class="card">
+        <h3>Due Soon</h3>
+        <p id="dueSoon">0</p>
+      </div>
 
+      <div class="card">
+        <h3>Overdue</h3>
+        <p id="overdue">0</p>
+      </div>
+    </section>
+
+    <!-- Application Status Chart -->
     <section class="form-card chart-card">
       <h2>Application Status Overview</h2>
-      <p class="chart-subtitle">Track your application progress</p>
-  <div id="statusChart"></div>
-  <button type="button" id="exportCSV">
-    Download Applications CSV
-  </button>
-</section>
+      <p class="chart-subtitle">
+        Track your application progress
+      </p>
 
-    <section class="form-card">
-      
-<h2>My Applications</h2>
+      <div id="statusChart"></div>
 
-<input id="search" placeholder="Search company or role">
-
-<select id="filterStatus">
-  <option value="All">All Applications</option>
-  <option value="Applied">Applied</option>
-  <option value="Selected">Selected</option>
-  <option value="Rejected">Rejected</option>
-</select>
-
-<div id="applicationList"></div>
-      
+      <button type="button" id="exportCSV">
+        Download Applications CSV
+      </button>
     </section>
+
+    <!-- Add Application -->
+    <section class="form-card">
+      <h2>Add Application</h2>
+
+      <form id="applicationForm">
+
+        <input
+          id="company"
+          placeholder="Company name"
+          required
+        >
+
+        <input
+          id="role"
+          placeholder="Job role"
+          required
+        >
+
+        <label for="date">Application Date</label>
+        <input id="date" type="date" required>
+
+        <label for="deadline">Application Deadline</label>
+        <input id="deadline" type="date">
+
+        <select id="status">
+          <option>Applied</option>
+          <option>Selected</option>
+          <option>Rejected</option>
+        </select>
+
+        <button type="submit">Add Application</button>
+
+      </form>
+    </section>
+
+    <!-- My Applications -->
+    <section class="form-card">
+
+      <h2>My Applications</h2>
+
+      <input
+        id="search"
+        placeholder="Search company or role"
+      >
+
+      <select id="filterStatus">
+        <option value="All">All Applications</option>
+        <option value="Applied">Applied</option>
+        <option value="Selected">Selected</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+
+      <div id="applicationList"></div>
+
+    </section>
+
   </main>
 
   <script src="script.js"></script>
+
 </body>
 </html>
