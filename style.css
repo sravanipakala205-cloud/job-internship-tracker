@@ -249,3 +249,81 @@ label {
 .application-actions button {
   min-width: 85px;
 }
+
+
+
+/* Application Status Chart */
+
+.chart-subtitle {
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.chart-row {
+  margin-bottom: 16px;
+}
+
+.chart-row p {
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.chart-track {
+  height: 14px;
+  background: #e2e8f0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.chart-bar.applied {
+  background: #2563eb;
+}
+
+.chart-bar.selected {
+  background: #16a34a;
+}
+
+.chart-bar.rejected {
+  background: #dc2626;
+}
+
+#exportCSV {
+  margin-top: 15px;
+  background: #173b73;
+}
+
+/* Mobile improvements */
+
+@media (max-width: 700px) {
+  .application-top {
+    align-items: flex-start;
+  }
+
+  .application-actions {
+    flex-wrap: wrap;
+  }
+
+  .application-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .card {
+    padding: 14px;
+  }
+
+  .card p {
+    font-size: 23px;
+  }
+
+  .application {
+    padding: 14px;
+  }
+}
