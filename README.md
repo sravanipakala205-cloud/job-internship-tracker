@@ -4,7 +4,7 @@ A responsive web application designed to help students manage and track their jo
 
 ## Live Demo
 
-https://sravanipakala205-cloud.github.io/job-internship-tracker/
+[Job & Internship Tracker](https://sravanipakala205-cloud.github.io/job-internship-tracker/)
 
 ## About the Project
 
