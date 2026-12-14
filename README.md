@@ -30,13 +30,13 @@ The Job & Internship Tracker helps users organize their applications, monitor ap
 - Browser Local Storage
 
 ## Project Structure
-
 job-internship-tracker/
 │
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
+
 
 ## How to Run the Project
 
