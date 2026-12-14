@@ -12,6 +12,8 @@ body {
   line-height: 1.6;
 }
 
+/* Header */
+
 header {
   background: linear-gradient(135deg, #173b73, #2563eb);
   color: white;
@@ -24,11 +26,15 @@ header h1 {
   margin-bottom: 5px;
 }
 
+/* Main */
+
 main {
   max-width: 1100px;
   margin: 30px auto;
   padding: 0 18px;
 }
+
+/* Dashboard */
 
 .stats {
   display: grid;
@@ -56,6 +62,8 @@ main {
   color: #1d4ed8;
 }
 
+/* Form Cards */
+
 .form-card {
   background: white;
   padding: 25px;
@@ -68,6 +76,8 @@ main {
   color: #173b73;
   margin-bottom: 18px;
 }
+
+/* Inputs */
 
 input, select {
   width: 100%;
@@ -85,6 +95,13 @@ input:focus, select:focus {
   box-shadow: 0 0 0 3px #dbeafe;
 }
 
+label {
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Buttons */
+
 button {
   background: #2563eb;
   color: white;
@@ -100,56 +117,7 @@ button:hover {
   background: #173b73;
 }
 
-.application {
-  background: #f8faff;
-  border: 1px solid #dbeafe;
-  padding: 18px;
-  border-radius: 10px;
-  margin-top: 12px;
-}
-
-.application p {
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
-}
-
-#applicationList {
-  margin-top: 15px;
-}
-
-label {
-  font-weight: 600;
-  color: #334155;
-}
-
-@media (max-width: 700px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  main {
-    margin: 18px auto;
-    padding: 0 12px;
-  }
-
-  .form-card {
-    padding: 17px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-}
-
-@media (max-width: 360px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* Professional application cards */
+/* Application Cards */
 
 .application {
   background: #ffffff;
@@ -159,6 +127,15 @@ label {
   border-radius: 14px;
   margin-top: 16px;
   box-shadow: 0 4px 12px rgba(30, 64, 175, 0.06);
+}
+
+.application p {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+#applicationList {
+  margin-top: 15px;
 }
 
 .application-top {
@@ -186,6 +163,8 @@ label {
   margin: 6px 0;
 }
 
+/* Status Badges */
+
 .status-badge,
 .deadline-badge {
   display: inline-block;
@@ -211,6 +190,8 @@ label {
   color: #b91c1c;
 }
 
+/* Deadline Badges */
+
 .deadline-badge.upcoming {
   background: #e0e7ff;
   color: #3730a3;
@@ -232,10 +213,16 @@ label {
   color: #475569;
 }
 
+/* Application Actions */
+
 .application-actions {
   display: flex;
   gap: 8px;
   margin-top: 16px;
+}
+
+.application-actions button {
+  min-width: 85px;
 }
 
 .edit-btn {
@@ -245,12 +232,6 @@ label {
 .delete-btn {
   background: #dc2626;
 }
-
-.application-actions button {
-  min-width: 85px;
-}
-
-
 
 /* Application Status Chart */
 
@@ -293,14 +274,35 @@ label {
   background: #dc2626;
 }
 
+/* CSV Button */
+
 #exportCSV {
   margin-top: 15px;
   background: #173b73;
 }
 
-/* Mobile improvements */
+/* Responsive Design */
 
 @media (max-width: 700px) {
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  main {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  .form-card {
+    padding: 17px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+
   .application-top {
     align-items: flex-start;
   }
@@ -315,6 +317,11 @@ label {
 }
 
 @media (max-width: 380px) {
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
   .card {
     padding: 14px;
   }
