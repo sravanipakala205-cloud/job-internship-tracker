@@ -3,7 +3,8 @@
 A responsive web application designed to help students manage and track their job and internship applications in one place.
 
 ## Live Demo
-(https://sravanipakala205-cloud.github.io/job-internship-tracker/)
+
+https://sravanipakala205-cloud.github.io/job-internship-tracker/
 
 ## About the Project
 
@@ -30,13 +31,15 @@ The Job & Internship Tracker helps users organize their applications, monitor ap
 - Browser Local Storage
 
 ## Project Structure
+
+```text
 job-internship-tracker/
 │
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
-
+```
 
 ## How to Run the Project
 
@@ -66,6 +69,5 @@ job-internship-tracker/
 
 **Sravani Pakala**
 
----
 
 *Developed as a personal software development project.*
