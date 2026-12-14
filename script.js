@@ -4,7 +4,6 @@ const list = document.getElementById("applicationList");
 const search = document.getElementById("search");
 const filterStatus = document.getElementById("filterStatus");
 
-// Load saved applications safely
 let applications = [];
 
 try {
@@ -49,6 +48,7 @@ function displayApplications() {
     const company = String(app.company || "");
     const role = String(app.role || "");
     const status = app.status || "Applied";
+    const deadlineStatus = getDeadlineStatus(app.deadline);
 
     const matchesSearch =
       company.toLowerCase().includes(query) ||
@@ -62,17 +62,48 @@ function displayApplications() {
     const item = document.createElement("div");
     item.className = "application";
 
-    const details = document.createElement("p");
-    details.textContent =
-      company + " - " + role +
-      " | Applied: " + (app.date || "Not set") +
-      " | Status: " + status +
-      " | Deadline: " + (app.deadline || "Not set") +
-      " | " + getDeadlineStatus(app.deadline);
+    // Company and status
+    const top = document.createElement("div");
+    top.className = "application-top";
 
+    const companyName = document.createElement("h3");
+    companyName.textContent = company;
+
+    const statusBadge = document.createElement("span");
+    statusBadge.className =
+      "status-badge " + status.toLowerCase();
+    statusBadge.textContent = status;
+
+    top.append(companyName, statusBadge);
+
+    // Job role
+    const roleTitle = document.createElement("h2");
+    roleTitle.className = "application-role";
+    roleTitle.textContent = role;
+
+    // Application date
+    const dateInfo = document.createElement("p");
+    dateInfo.className = "application-meta";
+    dateInfo.textContent =
+      "Applied: " + (app.date || "Not set");
+
+    // Deadline
+    const deadlineInfo = document.createElement("p");
+    deadlineInfo.className = "application-meta";
+    deadlineInfo.textContent =
+      "Deadline: " + (app.deadline || "Not set");
+
+    // Deadline badge
+    const deadlineBadge = document.createElement("span");
+    deadlineBadge.className =
+      "deadline-badge " +
+      deadlineStatus.toLowerCase().replace(/ /g, "-");
+    deadlineBadge.textContent = deadlineStatus;
+
+    // Edit button
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
-    editButton.style.background = "#2457d6";
+    editButton.className = "edit-btn";
 
     editButton.onclick = () => {
       document.getElementById("company").value = company;
@@ -86,15 +117,29 @@ function displayApplications() {
       form.scrollIntoView({ behavior: "smooth" });
     };
 
+    // Delete button
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-btn";
 
     deleteButton.onclick = () => {
       applications.splice(index, 1);
       saveApplications();
     };
 
-    item.append(details, editButton, deleteButton);
+    const actions = document.createElement("div");
+    actions.className = "application-actions";
+    actions.append(editButton, deleteButton);
+
+    item.append(
+      top,
+      roleTitle,
+      dateInfo,
+      deadlineInfo,
+      deadlineBadge,
+      actions
+    );
+
     list.appendChild(item);
   });
 
