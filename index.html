@@ -37,24 +37,14 @@
   </div>
 </section>
 
-    <section class="form-card">
-      <h2>Add Application</h2>
-      <form id="applicationForm">
-        <input id="company" placeholder="Company name" required>
-        <input id="role" placeholder="Job role" required>
-        <label for="date">Application Date</label>
-<input id="date" type="date" required>
-
-<label for="deadline">Application Deadline</label>
-<input id="deadline" type="date">
-        <select id="status">
-          <option>Applied</option>
-          <option>Selected</option>
-          <option>Rejected</option>
-        </select>
-        <button type="submit">Add Application</button>
-      </form>
-    </section>
+    <section class="form-card chart-card">
+      <h2>Application Status Overview</h2>
+      <p class="chart-subtitle">Track your application progress</p>
+  <div id="statusChart"></div>
+  <button type="button" id="exportCSV">
+    Download Applications CSV
+  </button>
+</section>
 
     <section class="form-card">
       
